@@ -1,0 +1,16 @@
+# Quyết định thiết kế & yêu cầu kiểm thử (AGENTS.md)
+
+Tài liệu này tổng hợp các quyết định từ trao đổi nhóm và hai ảnh thiết kế (`docs/design/rooms.png`, `docs/design/my-bookings.png`) mà mã nguồn hiện tại chưa thể hiện. Mọi mục dưới đây đều kiểm tra trực tiếp được trên giao diện web đang chạy.
+
+1. **Điều hướng 3 màn hình:** Thanh đầu trang hiển thị tiêu đề `Đặt phòng họp` và 3 mục điều hướng `Đặt phòng`, `Phòng họp`, `Lịch của tôi`; bấm từng mục sẽ chuyển đúng màn hình tương ứng.
+2. **Màu thương hiệu `#b3121b`:** Tiêu đề `Đặt phòng họp` ở đầu trang, mục điều hướng đang chọn (chữ và gạch chân) và các nút chính (`Đặt phòng`, `Đặt phòng này`) dùng màu `#b3121b` (nền `#b3121b`, chữ trắng trên nút chính); nút `Hủy lịch` dùng viền và chữ màu `#b3121b`.
+3. **Danh sách dạng thẻ, hiển thị tốt trên điện thoại:** Danh sách trên `Phòng họp` và `Lịch của tôi` phải trình bày bằng các thẻ (card), tuyệt đối không dùng bảng (`<table>`), và tự xuống dòng/xếp cột gọn gàng trên màn hình điện thoại mà không bị tràn ngang.
+4. **Định dạng ngày `DD/MM/YYYY` trên giao diện:** Mọi ngày hiển thị cho người dùng (như ngày đang lọc trên `Phòng họp` và ngày trên thẻ `Lịch của tôi`) phải ở dạng `ngày/tháng/năm` (ví dụ `14/12/2026`), trong khi dữ liệu trao đổi với API vẫn giữ chuẩn `YYYY-MM-DD` (ví dụ `2026-12-14`).
+5. **Màn hình `Phòng họp` xem lịch trống theo ngày:** Mặc định hiển thị ngày `14/12/2026` (`2026-12-14`) và có bộ chọn ngày để lọc tình trạng phòng; mỗi thẻ phòng hiển thị tên phòng, `Sức chứa: <n> người`, và các khung giờ `HH:MM–HH:MM đã đặt` của ngày đó (tính mọi lịch chưa hủy, kể cả lịch của người khác) hoặc `Còn trống cả ngày` nếu không có lịch nào.
+6. **Đặt nhanh từ màn hình `Phòng họp`:** Bấm nút `Đặt phòng này` trên một thẻ phòng sẽ chuyển sang màn hình `Đặt phòng` và điền sẵn đúng phòng đó (cùng ngày đang xem trên `Phòng họp`).
+7. **Không thêm, sửa, xóa phòng họp:** Màn hình `Phòng họp` chỉ dùng để xem và chọn phòng đặt, không có nút, biểu mẫu hay chức năng thêm, sửa, xóa phòng.
+8. **Một người dùng thử `Nam`, không đăng nhập, không dữ liệu giả:** Ứng dụng không có màn hình đăng nhập hay bộ chọn chuyển người dùng; `Lịch của tôi` chỉ hiển thị các lịch của `Nam` (ẩn lịch của người khác như Hà) và không đưa dữ liệu giả trong ảnh thiết kế (ví dụ `Ôn tập sprint`) vào ứng dụng.
+9. **Thẻ lịch và trạng thái trên `Lịch của tôi`:** Mỗi thẻ hiển thị tiêu đề cuộc họp, tên phòng, thời gian dạng `DD/MM/YYYY · HH:MM–HH:MM` và nhãn trạng thái `Đã đặt` (nền xanh nhạt) hoặc `Đã hủy` (nền xám nhạt); nút `Hủy lịch` chỉ hiển thị ở thẻ đang có trạng thái `Đã đặt`.
+10. **Hỏi xác nhận trước khi hủy lịch:** Khi bấm `Hủy lịch`, phải hiển thị hộp thoại hoặc bước xác nhận bằng tiếng Việt hỏi lại người dùng; nếu người dùng chọn không xác nhận thì lịch giữ nguyên trạng thái `Đã đặt`.
+11. **Hủy mềm (giữ dòng, đổi trạng thái) và giải phóng khung giờ:** Khi xác nhận hủy, lịch không bị xóa mà chuyển sang nhãn `Đã hủy` (vẫn giữ nguyên sau khi tải lại trang); khung giờ của lịch `Đã hủy` không còn hiện là `đã đặt` trên `Phòng họp` và không chặn việc đặt trùng giờ đó sau này.
+12. **Thông báo người dùng bằng tiếng Việt:** Mọi thông báo phản hồi thao tác (đặt phòng thành công, lỗi nhập liệu hoặc trùng lịch, hỏi xác nhận và thông báo đã hủy) đều hiển thị rõ ràng bằng tiếng Việt.
